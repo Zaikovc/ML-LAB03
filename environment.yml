@@ -1,4 +1,4 @@
-name: lab-embeddings-faciales
+name: lab03-ensambles-faciales
 channels:
   - conda-forge
   - nodefaults
@@ -10,8 +10,6 @@ dependencies:
   - scikit-learn=1.9.1
   - streamlit=1.67.0
   - python-dotenv=1.2.4
-  - umap-learn=0.6.0
   - joblib=1.6.0
-  # Notebook de análisis (VS Code o jupyter nbconvert)
-  - ipykernel=7.4
-  - nbconvert=7.17
+  # fetch_lfw_people lee las fotografías JPEG con Pillow
+  - pillow

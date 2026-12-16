@@ -37,6 +37,20 @@ UMAP_MIN_DIST = 0.1
 CLASIFICADORES = ("svm", "knn", "arbol")
 EMBEDDINGS = ("pca", "lda", "fisherfaces")
 
+# --- LAB03: ensambles y búsqueda de hiperparámetros ---
+REPRESENTACIONES = ("pca", "lda", "fisherfaces")
+ENSAMBLES = ("rf", "ada", "gb")
+ESTRATEGIAS = ("grid", "random")
+
+# Dimensiones fijas: en este laboratorio solo se optimiza el ensamble.
+D_PCA = 20
+D_PCA_FISHERFACES = 100
+D_LDA_MAX = 20
+
+N_FOLDS = 3
+N_ITER_RANDOM = 6
+METRICA_SELECCION = "f1_macro"
+
 
 def ruta_modelo(dataset: str, embedding: str, modelo: str, d: int) -> Path:
     """Artefacto joblib de una combinación ya ajustada en TRAIN."""
