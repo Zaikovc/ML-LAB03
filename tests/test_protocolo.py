@@ -12,9 +12,13 @@ import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.model_selection import ParameterGrid
 
-from src.busqueda import crear_busqueda, crear_folds, crear_pipeline
-from src.clasificadores.ensambles import espacio_busqueda
+from src.busqueda.ejecutor import BusquedaTerminada
+from src.busqueda.estrategias import crear_busqueda, crear_folds, crear_pipeline
+from src.clasificadores.ensambles import FabricaEnsambles
 from src.config import ENSAMBLES, REPRESENTACIONES
+from src.datos.division import DivisorEstratificado
+from src.evaluacion.registro import evaluar_en_test
+from src.modelos import ConjuntoRostros
 
 
 def datos_ficticios(n_clases: int = 5, por_clase: int = 36, p: int = 150):
@@ -27,13 +31,13 @@ def datos_ficticios(n_clases: int = 5, por_clase: int = 36, p: int = 150):
 class TestProtocolo(unittest.TestCase):
     def test_cada_ensamble_tiene_doce_candidatos(self):
         for ensamble in ENSAMBLES:
-            self.assertEqual(len(ParameterGrid(espacio_busqueda(ensamble))), 12)
+            self.assertEqual(len(ParameterGrid(FabricaEnsambles().espacio(ensamble))), 12)
 
     def test_los_parametros_existen_en_el_pipeline(self):
         for representacion in REPRESENTACIONES:
             for ensamble in ENSAMBLES:
                 disponibles = crear_pipeline(representacion, ensamble, 40).get_params()
-                self.assertLessEqual(set(espacio_busqueda(ensamble)), set(disponibles))
+                self.assertLessEqual(set(FabricaEnsambles().espacio(ensamble)), set(disponibles))
 
     def test_folds_estratificados_disjuntos_y_repetibles(self):
         X, y = datos_ficticios()
@@ -75,6 +79,25 @@ class TestProtocolo(unittest.TestCase):
                 crear_busqueda("grid", "pca", "rf", 5, folds).fit(X, y)
         # Un ajuste por fold con 2/3 de TRAIN y un reajuste final con todo TRAIN.
         self.assertEqual(vistos, [120, 120, 120, 180])
+
+    def test_test_solo_se_usa_para_predecir(self):
+        X, y = datos_ficticios()
+        conjunto = ConjuntoRostros(
+            "ficticio", X.reshape(-1, 10, 15), X, y,
+            [f"ID {c}" for c in range(5)], 10, 15,
+        )
+        particion = DivisorEstratificado().dividir(conjunto)
+        folds = crear_folds(particion.X_train, particion.y_train)
+        with patch.dict("src.clasificadores.ensambles._ESPACIOS", {"rf": {"n_estimators": [2]}}):
+            busqueda = crear_busqueda("grid", "pca", "rf", 5, folds)
+            busqueda.fit(particion.X_train, particion.y_train)
+        terminada = BusquedaTerminada("ficticio", "pca", "rf", "grid", busqueda, 0.1)
+        with patch.object(type(busqueda.best_estimator_), "fit", side_effect=AssertionError):
+            evaluacion = evaluar_en_test(terminada, particion, conjunto)
+        self.assertEqual(evaluacion.matriz.sum(), particion.y_test.size)
+        self.assertEqual(int(evaluacion.por_identidad.n_test.sum()), particion.y_test.size)
+        self.assertEqual(evaluacion.fila["ajustes_cv"], 3)
+        self.assertEqual(evaluacion.fila["mejores_parametros"], '{"n_estimators": 2}')
 
 
 if __name__ == "__main__":

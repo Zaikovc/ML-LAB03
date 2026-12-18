@@ -26,18 +26,7 @@ DIR_CACHE = Path(_cache) if Path(_cache).is_absolute() else RAIZ / _cache
 RANDOM_STATE = int(os.getenv("RANDOM_STATE", "42"))
 TEST_SIZE = float(os.getenv("TEST_SIZE", "0.25"))
 
-# Dimensiones que se informan en la tabla. LDA queda acotada a C - 1.
-DIMENSIONES = (10, 20, 30)
-DIMENSION_MAPAS = 20
-
-TSNE_PERPLEXITY = 30
-UMAP_N_NEIGHBORS = 15
-UMAP_MIN_DIST = 0.1
-
-CLASIFICADORES = ("svm", "knn", "arbol")
-EMBEDDINGS = ("pca", "lda", "fisherfaces")
-
-# --- LAB03: ensambles y búsqueda de hiperparámetros ---
+DATASETS = ("olivetti", "lfw")
 REPRESENTACIONES = ("pca", "lda", "fisherfaces")
 ENSAMBLES = ("rf", "ada", "gb")
 ESTRATEGIAS = ("grid", "random")
@@ -51,13 +40,34 @@ N_FOLDS = 3
 N_ITER_RANDOM = 6
 METRICA_SELECCION = "f1_macro"
 
+ETIQUETAS = {
+    "olivetti": "Olivetti",
+    "lfw": "LFW",
+    "pca": "PCA",
+    "lda": "LDA",
+    "fisherfaces": "Fisherfaces",
+    "rf": "Random Forest",
+    "ada": "AdaBoost",
+    "gb": "Gradient Boosting",
+    "grid": "Grid",
+    "random": "Random",
+}
 
-def ruta_modelo(dataset: str, embedding: str, modelo: str, d: int) -> Path:
-    """Artefacto joblib de una combinación ya ajustada en TRAIN."""
-    return DIR_MODELOS / f"{dataset}_{embedding}_{modelo}_d{d}.joblib"
+
+def dir_resultados(dataset: str) -> Path:
+    """Carpeta con los CSV de una base: resumen, cv_results_, confusiones y splits."""
+    return DIR_RESULTADOS / dataset
 
 
-def asegurar_directorios() -> None:
+def ruta_modelo(dataset: str, representacion: str, ensamble: str, estrategia: str) -> Path:
+    """Pipeline ganador (embedding + ensamble) reajustado con todo TRAIN."""
+    return DIR_MODELOS / f"{dataset}_{representacion}_{ensamble}_{estrategia}.joblib"
+
+
+def asegurar_directorios(*datasets: str) -> None:
     """Crea caché, modelos, resultados y figuras si todavía no existen."""
     for ruta in (DIR_CACHE, DIR_MODELOS, DIR_RESULTADOS, DIR_FIGURAS):
         ruta.mkdir(parents=True, exist_ok=True)
+    for dataset in datasets:
+        for sub in ("cv", "confusion"):
+            (dir_resultados(dataset) / sub).mkdir(parents=True, exist_ok=True)

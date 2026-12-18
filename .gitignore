@@ -26,6 +26,7 @@ data/modelos/*
 !data/modelos/.gitkeep
 data/resultados/*
 !data/resultados/.gitkeep
+!data/resultados/mejores_parametros.json
 figuras/*
 !figuras/.gitkeep
 

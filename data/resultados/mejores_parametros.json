@@ -1,0 +1,186 @@
+{
+  "lfw": {
+    "fisherfaces_ada_grid": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 200
+    },
+    "fisherfaces_ada_random": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 100
+    },
+    "fisherfaces_gb_grid": {
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "n_estimators": 100
+    },
+    "fisherfaces_gb_random": {
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "n_estimators": 100
+    },
+    "fisherfaces_rf_grid": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "fisherfaces_rf_random": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "lda_ada_grid": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 200
+    },
+    "lda_ada_random": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 100
+    },
+    "lda_gb_grid": {
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "n_estimators": 100
+    },
+    "lda_gb_random": {
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "n_estimators": 100
+    },
+    "lda_rf_grid": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "lda_rf_random": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "pca_ada_grid": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 200
+    },
+    "pca_ada_random": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 100
+    },
+    "pca_gb_grid": {
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "n_estimators": 100
+    },
+    "pca_gb_random": {
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "n_estimators": 100
+    },
+    "pca_rf_grid": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 100
+    },
+    "pca_rf_random": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    }
+  },
+  "olivetti": {
+    "fisherfaces_ada_grid": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 100
+    },
+    "fisherfaces_ada_random": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 100
+    },
+    "fisherfaces_gb_grid": {
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "n_estimators": 100
+    },
+    "fisherfaces_gb_random": {
+      "learning_rate": 0.05,
+      "max_depth": 1,
+      "n_estimators": 50
+    },
+    "fisherfaces_rf_grid": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "fisherfaces_rf_random": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "lda_ada_grid": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 200
+    },
+    "lda_ada_random": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 100
+    },
+    "lda_gb_grid": {
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "n_estimators": 100
+    },
+    "lda_gb_random": {
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "n_estimators": 100
+    },
+    "lda_rf_grid": {
+      "max_depth": 20,
+      "min_samples_leaf": 2,
+      "n_estimators": 200
+    },
+    "lda_rf_random": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "pca_ada_grid": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 200
+    },
+    "pca_ada_random": {
+      "estimator__max_depth": 2,
+      "learning_rate": 1.0,
+      "n_estimators": 100
+    },
+    "pca_gb_grid": {
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "n_estimators": 100
+    },
+    "pca_gb_random": {
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "n_estimators": 100
+    },
+    "pca_rf_grid": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "pca_rf_random": {
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    }
+  }
+}

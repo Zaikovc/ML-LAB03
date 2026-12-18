@@ -10,9 +10,9 @@ from sklearn.model_selection import (
 )
 from sklearn.pipeline import Pipeline
 
-from src.clasificadores.ensambles import PASO, crear_ensamble, espacio_busqueda
+from src.clasificadores.ensambles import PASO, FabricaEnsambles
 from src.config import METRICA_SELECCION, N_FOLDS, N_ITER_RANDOM, RANDOM_STATE
-from src.embeddings.representaciones import crear_representacion
+from src.embeddings.representaciones import FabricaRepresentaciones
 
 Folds = list[tuple[np.ndarray, np.ndarray]]
 
@@ -31,8 +31,8 @@ def crear_pipeline(representacion: str, ensamble: str, n_clases: int) -> Pipelin
     """
     return Pipeline(
         [
-            ("embedding", crear_representacion(representacion, n_clases)),
-            (PASO, crear_ensamble(ensamble)),
+            ("embedding", FabricaRepresentaciones().crear(representacion, n_clases)),
+            (PASO, FabricaEnsambles().crear(ensamble)),
         ]
     )
 
@@ -46,7 +46,7 @@ def crear_busqueda(
 ) -> GridSearchCV | RandomizedSearchCV:
     """Grid recorre los 12 candidatos; Random muestrea 6 del mismo espacio."""
     pipeline = crear_pipeline(representacion, ensamble, n_clases)
-    espacio = espacio_busqueda(ensamble)
+    espacio = FabricaEnsambles().espacio(ensamble)
     # n_jobs=1 para que los tiempos de ambas estrategias sean comparables.
     comun = dict(
         cv=folds,

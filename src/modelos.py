@@ -39,33 +39,8 @@ class Particion:
 
 
 @dataclass
-class ResultadoExperimento:
-    """Una fila de la tabla de combinaciones."""
-
-    dataset: str
-    embedding: str
-    d: int
-    modelo: str
-    parametros: str
-    accuracy: float
-    macro_f1: float
-    tiempo_s: float
-
-
-@dataclass
-class ResultadoClasificacion:
-    """Métricas de un clasificador ya ajustado sobre el embedding de TRAIN."""
-
-    accuracy: float
-    macro_f1: float
-    tiempo_s: float
-    predicciones: np.ndarray
-    matriz: np.ndarray
-
-
-@dataclass
 class Prediccion:
-    """Identidad asignada a una fotografía que no entró al entrenamiento."""
+    """Identidad asignada a una fotografía de TEST por un pipeline ya ajustado."""
 
     indice: int
     identidad_real: int
@@ -74,5 +49,5 @@ class Prediccion:
     nombre_predicho: str
     probabilidad: float
     acierto: bool
-    top: list[tuple[str, float]] = field(default_factory=list)
+    probabilidades: list[tuple[str, float]] = field(default_factory=list)
     nota_probabilidad: str = ""
