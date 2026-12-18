@@ -1,44 +1,50 @@
 #!/usr/bin/env python3
-"""Orquestador de experimentos (punto de entrada).
+"""Orquestador de experimentos del LAB03 (punto de entrada).
 
 Uso (con el entorno conda activado):
 
-    python main.py olivetti       # PCA y LDA sobre Olivetti; Fisherfaces avisa
-    python main.py lfw            # TODO(alumno): mismo protocolo cuando exista el cargador
-    python main.py experimentos   # Olivetti e intento de LFW
+    python main.py olivetti       # 18 búsquedas en Olivetti, TEST, CSV y figuras
+    python main.py lfw            # 18 búsquedas en LFW (≈ 1 h con n_jobs=1)
+    python main.py experimentos   # ambas bases, una después de la otra
+    python main.py figuras        # redibuja desde los CSV y pipelines guardados
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
+
+for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_variable, "1")
 
 # Permite `python main.py` sin instalar el paquete.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from src.pipeline import PipelineExperimentos  # noqa: E402
+from src.pipeline import PipelineEnsambles  # noqa: E402
 
 
 def construir_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Experimentos de embeddings faciales lineales (LAB02).",
+        description="Ensambles y búsqueda de hiperparámetros sobre embeddings faciales (LAB03).",
     )
     parser.add_argument(
         "etapa",
-        choices=["olivetti", "lfw", "experimentos"],
-        help="Conjunto a evaluar. 'experimentos' corre Olivetti e intenta LFW.",
+        choices=["olivetti", "lfw", "experimentos", "figuras"],
+        help="Base a evaluar, ambas ('experimentos') o solo redibujar las figuras.",
     )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
-    pipeline = PipelineExperimentos()
+    pipeline = PipelineEnsambles()
     acciones = {
-        "olivetti": pipeline.ejecutar_olivetti,
-        "lfw": pipeline.ejecutar_lfw,
-        "experimentos": pipeline.ejecutar_experimentos,
+        "olivetti": lambda: pipeline.ejecutar("olivetti"),
+        "lfw": lambda: pipeline.ejecutar("lfw"),
+        "experimentos": pipeline.ejecutar_todo,
+        "figuras": pipeline.regenerar_figuras,
     }
     acciones[args.etapa]()
     return 0
